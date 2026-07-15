@@ -10,7 +10,17 @@ const progressRoutes = require('./src/routes/progress');
 seed();
 
 const app = express();
-app.use(cors());
+
+// Configure CORS for Vercel deployment
+app.use(cors({
+  origin: [
+    'http://localhost:5173',
+    'http://localhost:3000',
+    /^https:\/\/.*\.vercel\.app$/
+  ],
+  credentials: true
+}));
+
 app.use(express.json());
 
 app.get('/api/health', (req, res) => res.json({ ok: true }));
@@ -29,5 +39,5 @@ app.use((err, req, res, next) => {
 
 const PORT = process.env.PORT || 4000;
 app.listen(PORT, () => {
-  console.log(`Learning Portal API running on http://localhost:${PORT}`);
+  console.log(`Learning Portal API running on port ${PORT}`);
 });
